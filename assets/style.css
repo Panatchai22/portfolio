@@ -203,3 +203,9 @@ dialog::backdrop{background:rgba(18,40,64,.6)}
 .card[hidden]{display:none}
 [hidden]{display:none!important}
 .empty{color:var(--muted)}
+.role-line{font-size:14.5px!important;color:var(--ink)!important;margin:0 0 14px!important}
+.role-line b{color:var(--navy);font-family:"Montserrat";font-size:13px}
+.p-card .more{margin-top:auto;padding-top:4px}
+.p-card .why{margin-top:0}
+.cnt{display:inline-block;min-width:22px;padding:1px 6px;margin-left:4px;border-radius:999px;background:#eef1f5;color:var(--muted);font-size:12px}
+.chip.on .cnt{background:rgba(255,255,255,.2);color:#fff}

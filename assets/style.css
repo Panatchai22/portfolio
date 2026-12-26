@@ -188,3 +188,6 @@ dialog::backdrop{background:rgba(18,40,64,.6)}
 @media (max-width:760px){.pgrid{grid-template-columns:1fr}}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
 .slots div{aspect-ratio:1;border-radius:8px;background:repeating-linear-gradient(45deg,#f4f6f9,#f4f6f9 8px,#eef1f5 8px,#eef1f5 16px);border:1px dashed #c8d2dd}
+.p-card.feat{grid-column:span 2;background:linear-gradient(135deg,#fff 0%,#f1f5fa 100%);border-top-color:var(--accent)}
+.p-card.feat h3{font-size:22px}
+@media (max-width:760px){.p-card.feat{grid-column:auto}}

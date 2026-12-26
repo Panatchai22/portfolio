@@ -191,3 +191,9 @@ dialog::backdrop{background:rgba(18,40,64,.6)}
 .p-card.feat{grid-column:span 2;background:linear-gradient(135deg,#fff 0%,#f1f5fa 100%);border-top-color:var(--accent)}
 .p-card.feat h3{font-size:22px}
 @media (max-width:760px){.p-card.feat{grid-column:auto}}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .thumb{flex:1.25;aspect-ratio:auto;min-height:300px}
+.card.wide .thumb img{object-position:center top}
+.card.wide .body{flex:1;padding:28px}
+.card.wide h3{font-size:24px}
+@media (max-width:760px){.card.wide{flex-direction:column}.card.wide .thumb{min-height:0;aspect-ratio:16/10}}

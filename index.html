@@ -27,7 +27,7 @@
   <div class="wrap">
     <div>
       <p class="hello">Hi, I'm Seven.</p>
-      <h1>Panatchai Kaewsondee</h1>
+      <h1>Panatchai <span class="hl">Kaewsondee</span></h1>
       <p class="role">Marketing, business and digital products</p>
       <p class="line">A collection of what I've made: competition plans, real client work, my own products and content. Each one shows what I did and how I thought it through.</p>
       <div class="btns">
@@ -56,12 +56,13 @@
 
     <div class="filters" role="group" aria-label="Filter work by category">
       <button class="chip on" data-f="all">All</button>
-      <button class="chip" data-f="internship">Internship &amp; real clients</button>
+      <button class="chip" data-f="internship">Internship &amp; community</button>
       <button class="chip" data-f="competition">Competitions</button>
       <button class="chip" data-f="product">Digital products</button>
       <button class="chip" data-f="content">Content &amp; storytelling</button>
       <button class="chip" data-f="class">Class &amp; research</button>
       <button class="chip" data-f="idea">Business ideas</button>
+      <button class="chip" data-f="3d">3D</button>
     </div>
     <h3 class="sub" id="h-feat">Featured</h3>
     <div class="grid">
@@ -102,7 +103,7 @@
       </article>
 
       <article data-cat="internship" class="card">
-        <div class="thumb"><img src="assets/img/ud_persona.jpg" alt="UD Clinic persona slide" loading="lazy"></div>
+        <div class="thumb"><img src="assets/img/ud_cover.jpg" alt="UD Clinic key visual" loading="lazy"></div>
         <div class="body">
           <p class="q">What do customers really care about?</p>
           <h3>UD Clinic, Khon Kaen</h3>
@@ -199,6 +200,63 @@
         <p>A service making short storytelling animations for brands. I've written the plan for how to land the first client.</p>
         <button class="more" data-case="story">Read more</button>
       </article>
+      <article class="p-card" data-cat="competition">
+        <span class="status case">Hackathon</span>
+        <h3>Ya Lem Raek (ย่านเล่มแรก)</h3>
+        <p>A plan to turn Song Wat, Bangkok, into a reading district for children and families, using picture books as the way in.</p>
+        <button class="more" data-case="yalem">Read more</button>
+      </article>
+      <article class="p-card" data-cat="class">
+        <span class="status case">Research to business</span>
+        <h3>Fish Meat Snack business model</h3>
+        <p>A business model for a patent-pending, high-protein, high-fibre fish snack from KKU Faculty of Medicine research.</p>
+        <button class="more" data-case="fish">Read more</button>
+      </article>
+      <article class="p-card" data-cat="class">
+        <span class="status case">Startup pitch</span>
+        <h3>Smart Urban Parking</h3>
+        <p>A parking network and shuttle idea for Central Khon Kaen Campus, where cars all arrive at peak time.</p>
+        <button class="more" data-case="park">Read more</button>
+      </article>
+      <article class="p-card" data-cat="class">
+        <span class="status case">Problem research</span>
+        <h3>Finding a free seat on campus</h3>
+        <p>Research into why KKU students can&#39;t tell if a café or the library has free seats before they go.</p>
+        <button class="more" data-case="seat">Read more</button>
+      </article>
+      <article class="p-card" data-cat="internship">
+        <span class="status live">Community project</span>
+        <h3>Mon Khit pillows, Ban Si Than</h3>
+        <p>Working with a real community pillow shop in Yasothon on a problem with how its pillows are filled.</p>
+        <button class="more" data-case="khit">Read more</button>
+      </article>
+      <article class="p-card" data-cat="internship">
+        <span class="status live">Community project</span>
+        <h3>Online scam awareness, Ban Nong Bua</h3>
+        <p>A project to help people and older residents in a village spot scam messages and calls.</p>
+        <button class="more" data-case="scam">Read more</button>
+      </article>
+      <article class="p-card" data-cat="content">
+        <span class="status case">Awareness content</span>
+        <h3>Game scam awareness comic</h3>
+        <p>A comic-style story where I play "P&#39;Seven" and walk a younger gamer through three common game scams.</p>
+        <button class="more" data-case="game">Read more</button>
+      </article>
+      <article class="p-card" data-cat="content">
+        <span class="status case">Brand storytelling</span>
+        <h3>UNIQLO LifeWear photo essay</h3>
+        <p>A brand storytelling piece told as a photo essay in eight short chapters about clothes in everyday life.</p>
+        <button class="more" data-case="uniqlo">Read more</button>
+      </article>
+      <article class="p-card feat3d" data-cat="3d">
+        <span class="status case">Blender</span>
+        <h3>3D modelling in Blender</h3>
+        <p>Two samples of my 3D work.</p>
+        <div class="vids">
+          <figure><video src="assets/video/lovememo_room_3d.mp4" poster="assets/video/lovememo_room_3d.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Sample 3D room for LoveMeMo</figcaption></figure>
+          <figure><video src="assets/video/milk_glass_ad_3d.mp4" poster="assets/video/milk_glass_ad_3d.jpg" autoplay muted loop playsinline preload="metadata"></video><figcaption>Sample 3D milk glass ad</figcaption></figure>
+        </div>
+      </article>
       <article class="p-card" data-cat="class">
         <span class="status case">Report</span>
         <h3>Startup funding research</h3>
@@ -212,7 +270,7 @@
       <article class="p-card" data-cat="class">
         <span class="status case">Project</span>
         <h3>Market basket analysis</h3>
-        <p>Used machine learning to find which products people tend to buy together, the kind of insight that feeds bundles and promotions.</p>
+        <p>Used Apriori and FP-Growth on a real retail dataset to find which products people buy together, for bundle promotions, product recommendations and placement.</p>
         <button class="more" data-case="mba">Read more</button>
       </article>
       <article class="p-card" data-cat="content">
@@ -386,6 +444,85 @@
 </dialog>
 
 <!-- case studies -->
+<template id="t-yalem" data-title="Ya Lem Raek: The First Book District" data-sub="Hackathon · reading district plan">
+  <h4>The problem</h4>
+  <p>Thailand&#39;s book fairs are popular, but reading still happens mostly at school, in libraries or at events, not in daily life. Many children never find books that match their own interests, and there is no district people think of for reading as a family.</p>
+  <h4>Why Song Wat</h4>
+  <p>Song Wat is a 100-year-old riverside trading district that has grown into a creative district. Its charm is discovery: people wander alleys and small shops to find something new. The idea of reading as discovery fits what the district already is.</p>
+  <h4>The plan</h4>
+  <p>Four strategies: Reading Place (public spots to read and hear stories), Reading Experience ("walk and read" the district), Reading Community (shops, publishers, illustrators, schools and families) and Reading Economy (markets, workshops and products that earn for local businesses).</p>
+  <h4>Key activities</h4>
+  <p>A Book Discovery Walk, story art along the alleys, a yearly Song Wat Book Festival, a Reading Passport stamped at shops and cafés, and cafés designing their own book souvenirs.</p>
+  <h4>Who takes part</h4>
+  <p>The city, local shops and the community, publishers and bookshops, writers and illustrators, schools, and the district&#39;s own management group to keep it going.</p>
+</template>
+
+<template id="t-fish" data-title="Fish Meat Snack business model" data-sub="Research to business · KKU Faculty of Medicine research">
+  <h4>The product</h4>
+  <p>A high-protein, high-fibre fish snack with no added sugar, sweetened with erythritol and rich in antioxidant compounds, developed by a research team at KKU&#39;s Faculty of Medicine. Its patent application is under examination.</p>
+  <h4>Who it is for</h4>
+  <p>People with or at risk of diabetes, health-conscious snackers, older people with special nutrition needs and people on high-protein diets.</p>
+  <h4>The business model</h4>
+  <p>Sales through hospital and clinic shops, wellness stores and online, plus licensing the recipe to food makers and supplying it as a white-label ingredient.</p>
+  <h4>Sizing the market</h4>
+  <p>Thailand&#39;s health and wellness food market is about $15.3B, the functional food segment about $2.16B, and the first niche of diabetic-friendly savoury snacks an estimated $15–20M. The niche figure is an estimate, not market research.</p>
+  <h4>Lowering the risk</h4>
+  <p>A filed patent, lab-tested antioxidant data, a university research team behind it, and a rising need as Thailand ages.</p>
+</template>
+
+<template id="t-park" data-title="Smart Urban Parking" data-sub="Startup pitch · Central Khon Kaen Campus">
+  <h4>The problem</h4>
+  <p>Students, staff and shoppers all drive to Central Khon Kaen Campus at the same peak times, after class and in the evening. People circle for a space or park outside and walk, so the visit starts with stress.</p>
+  <h4>How we looked at it</h4>
+  <p>We mapped the customer journey from "let&#39;s go to Central" to finding a space, with what people do, think and feel at each step, to see where the bad experience starts.</p>
+  <h4>The idea</h4>
+  <p>Instead of just adding more spaces, spread the demand: link the parking around the mall into one network and connect it with a shuttle service.</p>
+</template>
+
+<template id="t-seat" data-title="Finding a free seat on campus" data-sub="Problem research · KKU">
+  <h4>Context</h4>
+  <p>Around KKU, students use cafés, the library and shared spaces to study, work in groups and eat. Demand peaks at lunch, in the evening and before exams, when seats run out.</p>
+  <h4>What we observed</h4>
+  <p>Students can&#39;t know if a place has a free table until they get there, so they waste trips or change plans at the last minute.</p>
+  <h4>Problem statement</h4>
+  <p>KKU students who want to use a café or the library need to know if seats are free before they leave, because near exams they can&#39;t afford to waste time, and it affects how they manage study time and daily life.</p>
+</template>
+
+<template id="t-khit" data-title="Mon Khit pillows, Ban Si Than" data-sub="Community project · Yasothon">
+  <h4>The place</h4>
+  <p>Ban Si Than in Pa Tio, Yasothon, has made khit-pattern pillows for over 30 years. They started as offerings for the temple and grew into a well-known OTOP product.</p>
+  <h4>What we found</h4>
+  <p>We talked to the owner of Aroonee Mon Khit shop. Customers said pillows stuffed with straw grow mould and don&#39;t last, and straw has become more expensive because farmers now harvest by machine.</p>
+  <h4>What we worked on</h4>
+  <p>Looking for a better way to fill the pillows that keeps the product&#39;s character while solving the mould and cost problems.</p>
+</template>
+
+<template id="t-scam" data-title="Online scam awareness, Ban Nong Bua" data-sub="Community project">
+  <h4>The goal</h4>
+  <p>Four aims: more knowledge about online threats, practice spotting suspicious messages and calls, help setting up phone security, and a habit of stopping to check before acting.</p>
+  <h4>Who it was for</h4>
+  <p>People in the Ban Nong Bua community, especially older residents.</p>
+</template>
+
+<template id="t-game" data-title="Game scam awareness comic" data-sub="Awareness content">
+  <h4>The idea</h4>
+  <p>Teach young gamers about scams in a way they would actually read: a short comic where I appear as "P&#39;Seven", a former scammer who stops a younger player before she pays.</p>
+  <h4>What it covers</h4>
+  <p>Item deals that look too cheap, "rank boosting" services that ask for your ID and password, and sellers who build trust with small real deals before a big transfer. It uses real figures from the ETDA 1212 centre on online complaints.</p>
+  <h4>The takeaway</h4>
+  <p>A rule that is easy to remember: don&#39;t believe, don&#39;t give, don&#39;t let your guard down. Check before you pay.</p>
+</template>
+
+<template id="t-uniqlo" data-title="UNIQLO LifeWear photo essay" data-sub="Brand storytelling">
+  <h4>The idea</h4>
+  <p>"Clothes in the rhythm of ordinary life." A photo essay about how UNIQLO LifeWear fits into everyday moments.</p>
+  <h4>How it is built</h4>
+  <p>Eight short chapters, from the colours we chose and moments of rest to everyday stories, personal space, identity in the city, getting things done and shared rhythms.</p>
+  <h4>The process</h4>
+  <p>Understand UNIQLO and the audience first, set the key message about clothes and daily life, arrange photos and captions into one flowing essay, then plan how to publish it and check that people understood the story as intended.</p>
+</template>
+
+
 <template id="t-pipe" data-title="My animation clip pipeline" data-sub="LoveMeMo · my own tool · in use">
   <h4>What it is</h4>
   <p>A small production pipeline I built to make the animated clips for LoveMeMo faster.</p>
@@ -432,7 +569,9 @@
 
 <template id="t-kbs" data-title="KBS Bus-in-Case: Taokaenoi" data-sub="Marketing case competition">
   <h4>The brief</h4>
-  <p>Build a marketing strategy for Taokaenoi baked seaweed aimed at KKU students.</p>
+  <p>Make Taokaenoi 4-gram baked seaweed the number one seaweed brand in the minds of students at our chosen university within one year, proven with real insight, a plan that can actually run, KPIs, a 2,000,000 baht budget and TikTok user-generated content that fits how Gen Z behaves.</p>
+  <h4>Where I started</h4>
+  <p>Questions for students: is Taokaenoi the first brand they think of, when and with what they eat it, where they buy it, and whether they really buy it because it is healthy or because it is tasty, cheap and easy to get.</p>
   <h4>The core idea</h4>
   <p>Own a moment no snack brand had claimed: the late-night hangouts around Lang Mor, KKU&#39;s night spot. Position the seaweed as a challenger to peanuts as the snack people share there.</p>
   <h4>What I made</h4>
@@ -457,11 +596,15 @@
   <p>In progress, alongside opening my freelance shop.</p>
 </template>
 
-<template id="t-mba" data-title="Market basket analysis" data-sub="Data project">
-  <h4>What it is</h4>
-  <p>A market basket analysis with machine learning: finding which products people tend to buy together.</p>
-  <h4>Why it matters</h4>
-  <p>That kind of finding is what bundles, cross-selling and promotions are built on.</p>
+<template id="t-mba" data-title="AI-based market basket analysis" data-sub="Data project · retail promotion and product placement">
+  <h4>The question</h4>
+  <p>If a customer buys product A, will they also buy product B? Retailers sell many products and customers buy several in one bill, so the patterns are worth finding.</p>
+  <h4>Data</h4>
+  <p>The Online Retail Dataset from the UCI Machine Learning Repository: transactions from a UK online gift shop, 541,909 rows and 8 columns, covering December 2010 to December 2011, a full year of seasons.</p>
+  <h4>Method</h4>
+  <p>Market basket analysis with the Apriori and FP-Growth algorithms, built as a simple recommender.</p>
+  <h4>What it is for</h4>
+  <p>Turning the patterns into bundle promotions, product recommendations and smarter product placement.</p>
 </template>
 
 <template id="t-tnk" data-title="Thong Nuea Kao (ทองเนื้อเก้า)" data-sub="Animated series · in progress">
@@ -524,6 +667,10 @@
   <div class="pics">
     <figure><img src="assets/img/kkusp_mic.jpg" alt="Seven at the Incubation booth" loading="lazy"><figcaption>At the Incubation booth</figcaption></figure>
     <figure><img src="assets/img/kkusp_bee.jpg" alt="Sweet Bee products" loading="lazy"><figcaption>Sweet Bee, the honey brand I studied</figcaption></figure>
+    <figure><img src="assets/img/kkusp_meet.jpg" alt="Working with founders" loading="lazy"><figcaption>At the incubator</figcaption></figure>
+    <figure><img src="assets/img/kkusp_p5.jpg" alt="Sweet Bee case slide" loading="lazy"><figcaption>My Sweet Bee case summary</figcaption></figure>
+    <figure><img src="assets/img/kkusp_p3.jpg" alt="Incubation work slide" loading="lazy"><figcaption>Incubation work at KKU Science Park</figcaption></figure>
+    <figure><img src="assets/img/kkusp_p4.jpg" alt="Programme events slide" loading="lazy"><figcaption>Programme activities and events</figcaption></figure>
   </div>
 </template>
 
@@ -542,6 +689,7 @@
     <div><b>฿890 / year</b><span>Family plan price</span></div>
   </div>
   <div class="pics">
+    <figure><img src="assets/img/cs_cover.jpg" alt="Child Shield cover" loading="lazy"><figcaption>Child Shield, our competition deck</figcaption></figure>
     <figure><img src="assets/img/cs_bm.jpg" alt="Business model slide" loading="lazy"><figcaption>Business model: pricing, revenue, partners and channels</figcaption></figure>
     <figure><img src="assets/img/cs_fin.jpg" alt="Financial plan slide" loading="lazy"><figcaption>Financial plan: three phases and the path to profit</figcaption></figure>
     <figure><img src="assets/img/cs_mkt.jpg" alt="Market sizing slide" loading="lazy"><figcaption>Market sizing: TAM, SAM and SOM</figcaption></figure>
@@ -658,6 +806,10 @@
       document.getElementById('h-more').hidden=!nm;document.getElementById('l-more').hidden=!nm;
       document.querySelector('#work .empty').hidden=(nf+nm)>0;
     });
+  });
+  var names={internship:'Internship & community',competition:'Competition',product:'Digital product',content:'Content',class:'Class & research',idea:'Business idea','3d':'3D'};
+  document.querySelectorAll('#work [data-cat]').forEach(function(k){
+    var b=k.querySelector('.body')||k;var t=document.createElement('span');t.className='cat';t.textContent=names[k.dataset.cat];b.insertBefore(t,b.firstChild);
   });
   var m=document.querySelector('.menu-btn'),u=document.getElementById('menu');
   m.addEventListener('click',function(){var o=u.classList.toggle('open');m.setAttribute('aria-expanded',o)});

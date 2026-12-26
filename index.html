@@ -16,6 +16,7 @@
     <ul id="menu">
       <li><a href="#about">About</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#competitions">Competitions</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -147,7 +148,81 @@
   </div>
 </section>
 
-<section id="experience">
+<section id="projects">
+  <div class="wrap">
+    <p class="eyebrow">Projects &amp; experiments</p>
+    <h2 class="sec-title">Things I'm building on the side</h2>
+    <p class="sec-lead">Some of these are live, some are still ideas I'm testing. Each label says honestly where it stands.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="product">Products</button>
+      <button class="chip" data-f="marketing">Marketing</button>
+      <button class="chip" data-f="business">Business</button>
+      <button class="chip" data-f="data">Data</button>
+      <button class="chip" data-f="3d">3D</button>
+    </div>
+    <div class="pgrid">
+      <article class="p-card" data-type="marketing">
+        <span class="status live">Live</span>
+        <h3>LoveMeMo</h3>
+        <p>My short-video page about relationships on Instagram and TikTok. I write, film and edit every clip, and plan each one around what people want to share.</p>
+        <button class="more" data-case="lm">How I plan clips</button>
+      </article>
+      <article class="p-card" data-type="product">
+        <span class="status">Concept</span>
+        <h3>Digital Love Memories</h3>
+        <p>A gift service that turns a couple's memories into their own small website, something personal you can open and share instead of a gift off the shelf.</p>
+      </article>
+      <article class="p-card" data-type="product business">
+        <span class="status prog">In progress</span>
+        <h3>Promo-check system</h3>
+        <p>A check online sellers run before launching a promotion, to see if it will make or lose money.</p>
+        <p class="why"><b>Why this one:</b> sellers run promotions again and again, so a bad one costs money every time. I wanted a problem that keeps coming back, not a one-off job.</p>
+      </article>
+      <article class="p-card" data-type="product">
+        <span class="status">Concept</span>
+        <h3>AminmateAI</h3>
+        <p>A job application platform for the Thai market, modelled on how TCAS university admissions work: one standard profile, application rounds, clear status tracking and offer confirmation.</p>
+        <p class="why"><b>What I made:</b> a research report on recruiters' pain points and an MVP explainer.</p>
+      </article>
+      <article class="p-card" data-type="business">
+        <span class="status">Concept · validating</span>
+        <h3>Fakkan (ฝากกัน)</h3>
+        <p>Peer-to-peer storage for KKU students, who keep paying rent on an empty room while they're away on internship.</p>
+        <p class="why"><b>What I made:</b> strategy documents, a customer interview kit and review slides. I moved the model from storing things ourselves to partnering with dormitories, and plan to test demand with pre-sales first.</p>
+      </article>
+      <article class="p-card" data-type="marketing">
+        <span class="status case">Case competition</span>
+        <h3>KBS Bus-in-Case: Taokaenoi</h3>
+        <p>A strategy to win KKU students for Taokaenoi baked seaweed by owning the late-night hangout moment around Lang Mor, as a challenger to peanuts as the go-to snack.</p>
+        <p class="why"><b>What I made:</b> segmentation, competitor analysis, the campaign, budget and financial model, and the full deck.</p>
+      </article>
+      <article class="p-card" data-type="business marketing">
+        <span class="status">Concept</span>
+        <h3>Nose tea</h3>
+        <p>A tea brand idea. I studied how KOI Thé grew in Thailand, through IP collaborations, a clear product identity and local brand strategy, as a model for building it.</p>
+      </article>
+      <article class="p-card" data-type="marketing product">
+        <span class="status prog">In progress</span>
+        <h3>Storytelling animation</h3>
+        <p>A service making short storytelling animations for brands. I've written the plan for how to land the first client.</p>
+      </article>
+      <article class="p-card" data-type="data">
+        <span class="status case">Project</span>
+        <h3>Market basket analysis</h3>
+        <p>Used machine learning to find which products people tend to buy together, the kind of insight that feeds bundles and promotions.</p>
+      </article>
+      <article class="p-card" data-type="3d">
+        <span class="status prog">Gallery coming soon</span>
+        <h3>3D modelling in Blender</h3>
+        <p>I model and render in Blender. Renders of my work will go up here.</p>
+        <div class="slots"><div></div><div></div><div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
   <div class="wrap">
     <p class="eyebrow">Experience</p>
     <h2 class="sec-title">Where I've worked</h2>
@@ -167,7 +242,7 @@
   </div>
 </section>
 
-<section id="competitions" class="alt">
+<section id="competitions">
   <div class="wrap">
     <p class="eyebrow">Competitions</p>
     <h2 class="sec-title">Competitions</h2>
@@ -201,7 +276,7 @@
   </div>
 </section>
 
-<section id="skills">
+<section id="skills" class="alt">
   <div class="wrap">
     <p class="eyebrow">Skills</p>
     <h2 class="sec-title">What I bring</h2>
@@ -238,7 +313,7 @@
   </div>
 </section>
 
-<section id="education" class="alt">
+<section id="education">
   <div class="wrap">
     <p class="eyebrow">Education</p>
     <h2 class="sec-title">Education &amp; training</h2>
@@ -429,6 +504,13 @@
   });
   d.querySelector('.close').addEventListener('click',function(){d.close()});
   d.addEventListener('click',function(e){if(e.target===d)d.close()});
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on');
+      var f=c.dataset.f;
+      document.querySelectorAll('.p-card').forEach(function(k){k.hidden=!(f==='all'||k.dataset.type.split(' ').indexOf(f)>-1)});
+    });
+  });
   var m=document.querySelector('.menu-btn'),u=document.getElementById('menu');
   m.addEventListener('click',function(){var o=u.classList.toggle('open');m.setAttribute('aria-expanded',o)});
   u.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){u.classList.remove('open');m.setAttribute('aria-expanded',false)})});

@@ -334,3 +334,4 @@ model-viewer{position:relative;z-index:1}
 .cf-n{font:700 13px "Lato";color:var(--deep);margin-top:6px}
 @media (max-width:900px){.certs{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.certs{grid-template-columns:1fr}}
+.cthumb.wide{width:216px;height:120px}

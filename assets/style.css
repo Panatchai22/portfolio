@@ -317,21 +317,37 @@ model-viewer.swap{animation:swapin .6s ease,bob 6s ease-in-out .6s infinite}
 .stage::before{content:"";position:absolute;inset:8% 12% 18%;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.28),transparent 65%);z-index:0;pointer-events:none}
 model-viewer{position:relative;z-index:1}
 /* Certificates */
-.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:26px}
-.cert{position:relative;display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:18px;padding:12px 12px 18px;box-shadow:0 18px 40px -24px rgba(13,26,43,.45);color:var(--deep);text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
-.cert:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 50px -22px rgba(124,92,255,.45)}
-.cert img,.cert-face{width:100%;aspect-ratio:1.414;object-fit:cover;border-radius:12px;display:block;margin-bottom:8px}
-.cert b{font:700 16px/1.3 "Montserrat";padding:0 4px}
-.cert small{font-size:13.5px;color:#5b6b7d;padding:0 4px}
-.cert-tag{position:absolute;top:22px;left:22px;background:var(--deep);color:#fff;font:800 11px "Montserrat";letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.cert-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 28px}
+.cert-sum div{background:var(--soft);border-radius:14px;padding:14px 16px;display:flex;align-items:baseline;gap:10px}
+.cert-sum b{font:800 30px "Montserrat";color:var(--deep);line-height:1}
+.cert-sum span{font-size:14px;color:var(--muted)}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cert{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 14px 20px;color:var(--deep);text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.cert:hover{transform:translateY(-5px);box-shadow:0 26px 50px -24px rgba(13,26,43,.35)}
+.cert.award{border:2px solid var(--gold);box-shadow:0 18px 40px -26px rgba(255,170,0,.6)}
+.cert-img{display:block;border-radius:12px;overflow:hidden;background:#f4f6fa;aspect-ratio:1.414;margin-bottom:10px}
+.cert-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s}
+.cert:hover .cert-img img{transform:scale(1.02)}
+.cert-meta{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.cert-tag{background:var(--deep);color:#fff;font:800 11px "Montserrat";letter-spacing:.08em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
 .cert-tag.win{background:linear-gradient(90deg,var(--gold),var(--coral));color:var(--deep)}
 .cert-tag.course{background:var(--teal)}
-.cert-face{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;background:linear-gradient(135deg,#f5f8ff,#e8eefc);border:2px solid #c9d6ef;padding:18px}
-.cf-org{font:800 20px "Montserrat";color:#2a6fa8;letter-spacing:.04em}
-.cf-k{font:700 11px "Montserrat";letter-spacing:.14em;text-transform:uppercase;color:#b08a2e}
-.cf-t{font:800 17px/1.25 "Montserrat";color:var(--deep);margin-top:6px}
-.cf-s,.cf-d{font-size:12.5px;color:#5b6b7d}
-.cf-n{font:700 13px "Lato";color:var(--deep);margin-top:6px}
-@media (max-width:1100px){.certs{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.certs{grid-template-columns:1fr}}
-.cthumb.wide{width:216px;height:120px}
+.cert-year{font:800 14px "Montserrat";color:var(--muted)}
+.cert b{font:800 18px/1.3 "Montserrat";padding:4px 4px 0}
+.cert small{font-size:14.5px;color:#5b6b7d;padding:0 4px}
+.cert-face{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:linear-gradient(135deg,#f5f8ff,#e8eefc);border:2px solid #c9d6ef;border-radius:12px;padding:20px}
+.cf-org{font:800 26px "Montserrat";color:#2a6fa8;letter-spacing:.04em}
+.cf-k{font:700 12px "Montserrat";letter-spacing:.14em;text-transform:uppercase;color:#b08a2e}
+.cf-t{font:800 21px/1.25 "Montserrat";color:var(--deep);margin-top:8px}
+.cf-s,.cf-d{font-size:14px;color:#5b6b7d}
+.cf-n{font:700 15px "Lato";color:var(--deep);margin-top:8px}
+#lb{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh;overflow:visible}
+#lb::backdrop{background:rgba(8,14,24,.82)}
+#lb img{display:block;max-width:100%;max-height:90vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-x{position:absolute;top:-16px;right:-16px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font:700 24px/1 "Montserrat";cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+@media (max-width:760px){.certs{grid-template-columns:1fr}.cert-sum{grid-template-columns:1fr 1fr}}
+/* Competition covers */
+.c-cover{grid-column:1/-1;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:pointer;aspect-ratio:16/9;background:#f4f6fa;margin:-6px -6px 0;width:calc(100% + 12px)}
+.c-card .c-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.c-cover:hover img{transform:scale(1.04)}
+

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panatchai Kaewsondee (Seven) · Portfolio</title>
 <meta name="description" content="Works by Panatchai Kaewsondee (Seven): competitions, digital products, content and client projects, with how each one was done.">
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 
@@ -218,18 +218,16 @@
   <div class="wrap">
     <p class="eyebrow">Made in Blender</p>
     <h2 class="sec-title">3D studio</h2>
-    <p class="sec-lead">I model and render in Blender. Pick a piece to put it on the stage.</p>
+    <p class="sec-lead">Real 3D models I made in Blender, right in the page. Pick one, then drag it around.</p>
     <div class="stage-wrap">
       <div class="stage" id="stage">
-        <div class="stage-inner" id="stageInner">
-          <video id="stageVid" src="assets/video/lovememo_room_3d_sq.mp4" poster="assets/video/lovememo_room_3d_sq.jpg" autoplay muted loop playsinline></video>
-        </div>
+        <model-viewer id="mv" src="assets/3d/lovememo_room.glb" alt="3D room for LoveMeMo, modelled in Blender" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" touch-action="pan-y" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="35deg 70deg auto" loading="eager"></model-viewer>
         <div class="stage-floor" aria-hidden="true"></div>
       </div>
       <div class="stage-picks">
-        <button class="pick on" data-src="assets/video/lovememo_room_3d_sq.mp4" data-poster="assets/video/lovememo_room_3d_sq.jpg" data-title="3D room for LoveMeMo"><img src="assets/video/lovememo_room_3d_sq.jpg" alt=""><span><b>3D room for LoveMeMo</b>Couple room scene</span></button>
-        <button class="pick" data-src="assets/video/milk_glass_ad_3d_sq.mp4" data-poster="assets/video/milk_glass_ad_3d_sq.jpg" data-title="3D milk glass ad"><img src="assets/video/milk_glass_ad_3d_sq.jpg" alt=""><span><b>3D milk glass ad</b>Product ad scene</span></button>
-        <p class="stage-note">Move your mouse over the stage to tilt it.</p>
+        <button class="pick on" data-model="assets/3d/lovememo_room.glb" data-poster="assets/video/lovememo_room_3d_sq.jpg" data-title="3D room for LoveMeMo"><img src="assets/video/lovememo_room_3d_sq.jpg" alt=""><span><b>3D room for LoveMeMo</b>Room with two characters and furniture</span></button>
+        <button class="pick" data-model="assets/3d/milk_glass.glb" data-poster="assets/video/milk_glass_ad_3d_sq.jpg" data-title="3D milk glass"><img src="assets/video/milk_glass_ad_3d_sq.jpg" alt=""><span><b>3D milk glass</b>Glass, pearls, cream, straw and strawberry</span></button>
+        <p class="stage-note">Drag to turn it, scroll or pinch to zoom. Both models are my own, made in Blender.</p>
       </div>
     </div>
   </div>
@@ -888,16 +886,15 @@
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
     els.forEach(function(e,i){e.style.transitionDelay=(i%3)*70+'ms';io.observe(e)});
   }
-  var st=document.getElementById('stage'),si=document.getElementById('stageInner'),sv=document.getElementById('stageVid');
-  if(st){
-    st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;si.style.transform='rotateY('+(x*24)+'deg) rotateX('+(-y*18)+'deg)'});
-    st.addEventListener('mouseleave',function(){si.style.transform=''});
-    document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('on')});b.classList.add('on');si.classList.remove('swap');void si.offsetWidth;si.classList.add('swap');sv.poster=b.dataset.poster;sv.src=b.dataset.src;sv.play&&sv.play()})});
+  var mv=document.getElementById('mv');
+  if(mv){
+    document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mv.classList.remove('swap');void mv.offsetWidth;mv.classList.add('swap');mv.src=b.dataset.model;mv.alt=b.dataset.title+', modelled in Blender'})});
   }
   var m=document.querySelector('.menu-btn'),u=document.getElementById('menu');
   m.addEventListener('click',function(){var o=u.classList.toggle('open');m.setAttribute('aria-expanded',o)});
   u.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){u.classList.remove('open');m.setAttribute('aria-expanded',false)})});
 })();
 </script>
+<script type="module" src="assets/js/model-viewer.min.js"></script>
 </body>
 </html>

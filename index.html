@@ -888,7 +888,16 @@
   }
   var mv=document.getElementById('mv');
   if(mv){
-    document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mv.classList.remove('swap');void mv.offsetWidth;mv.classList.add('swap');mv.src=b.dataset.model;mv.alt=b.dataset.title+', modelled in Blender'})});
+    var gl=false;try{var cv=document.createElement('canvas');gl=!!(cv.getContext('webgl2')||cv.getContext('webgl'))}catch(e){}
+    var vid=null;
+    if(!gl){
+      var box=document.createElement('div');box.className='stage-inner';
+      vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.setAttribute('playsinline','');
+      vid.src='assets/video/lovememo_room_3d_sq.mp4';box.appendChild(vid);mv.replaceWith(box);mv=box;
+    }
+    document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mv.classList.remove('swap');void mv.offsetWidth;mv.classList.add('swap');
+      if(vid){vid.src=b.dataset.model.indexOf('milk')>-1?'assets/video/milk_glass_ad_3d_sq.mp4':'assets/video/lovememo_room_3d_sq.mp4';vid.play&&vid.play();}
+      else{mv.src=b.dataset.model;mv.alt=b.dataset.title+', modelled in Blender'}})});
   }
   var m=document.querySelector('.menu-btn'),u=document.getElementById('menu');
   m.addEventListener('click',function(){var o=u.classList.toggle('open');m.setAttribute('aria-expanded',o)});

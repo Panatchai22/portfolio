@@ -221,7 +221,7 @@
     <p class="sec-lead">Real 3D models I made in Blender, right in the page. Pick one, then drag it around.</p>
     <div class="stage-wrap">
       <div class="stage" id="stage">
-        <model-viewer id="mv" src="assets/3d/lovememo_room.glb" alt="3D room for LoveMeMo, modelled in Blender" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="24deg" interaction-prompt="none" touch-action="pan-y" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="35deg 70deg auto" loading="eager"></model-viewer>
+        <model-viewer id="mv" src="assets/3d/lovememo_room.glb" alt="3D room for LoveMeMo, modelled in Blender" camera-controls interaction-prompt="none" touch-action="pan-y" shadow-intensity="1" shadow-softness=".8" exposure="1.05" camera-orbit="135deg 68deg auto" min-camera-orbit="85deg 40deg auto" max-camera-orbit="185deg 85deg auto" auto-rotate-delay="0" rotation-per-second="24deg" loading="eager"></model-viewer>
         <div class="stage-floor" aria-hidden="true"></div>
       </div>
       <div class="stage-picks">
@@ -889,7 +889,7 @@
   var mv=document.getElementById('mv');
   if(mv){
     var gl=false;try{var cv=document.createElement('canvas');gl=!!(cv.getContext('webgl2')||cv.getContext('webgl'))}catch(e){}
-    var vid=null;
+    var vid=null,setMode=function(){};
     if(!gl){
       var box=document.createElement('div');box.className='stage-inner';
       vid=document.createElement('video');vid.muted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;vid.setAttribute('playsinline','');
@@ -897,7 +897,21 @@
     }
     document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.pick').forEach(function(x){x.classList.remove('on')});b.classList.add('on');mv.classList.remove('swap');void mv.offsetWidth;mv.classList.add('swap');
       if(vid){vid.src=b.dataset.model.indexOf('milk')>-1?'assets/video/milk_glass_ad_3d_sq.mp4':'assets/video/lovememo_room_3d_sq.mp4';vid.play&&vid.play();}
-      else{mv.src=b.dataset.model;mv.alt=b.dataset.title+', modelled in Blender'}})});
+      else{mv.src=b.dataset.model;mv.alt=b.dataset.title+', modelled in Blender';setMode()}})});
+    if(!vid){
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,pause=0,t0=performance.now();
+      function isRoom(){return mv.getAttribute('src').indexOf('room')>-1}
+      setMode=function(){
+        if(isRoom()){mv.autoRotate=false;mv.minCameraOrbit='85deg 40deg auto';mv.maxCameraOrbit='185deg 85deg auto';mv.cameraOrbit='135deg 68deg auto'}
+        else{mv.minCameraOrbit='auto auto auto';mv.maxCameraOrbit='auto auto auto';mv.cameraOrbit='35deg 70deg auto';mv.autoRotate=!reduce}
+        t0=performance.now();
+      };
+      mv.addEventListener('camera-change',function(e){if(e.detail&&e.detail.source==='user-interaction')pause=performance.now()+3500});
+      (function sway(now){
+        if(!reduce&&isRoom()&&now>pause){var th=135+40*Math.sin((now-t0)/2600);mv.cameraOrbit=th.toFixed(1)+'deg 68deg auto'}
+        requestAnimationFrame(sway);
+      })(performance.now());
+    }
   }
   var m=document.querySelector('.menu-btn'),u=document.getElementById('menu');
   m.addEventListener('click',function(){var o=u.classList.toggle('open');m.setAttribute('aria-expanded',o)});
